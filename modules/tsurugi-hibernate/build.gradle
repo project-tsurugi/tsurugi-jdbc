@@ -11,9 +11,9 @@ java {
 }
 
 dependencies {
-    api "org.hibernate.orm:hibernate-core:7.1.4.Final"
+    api "org.hibernate.orm:hibernate-core:7.1.36.Final"
 
-    testImplementation "ch.qos.logback:logback-classic:1.2.3"
+    testImplementation "ch.qos.logback:logback-classic:1.5.38"
 }
 
 javadoc {
