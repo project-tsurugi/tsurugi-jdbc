@@ -13,6 +13,8 @@ tasks.withType(JavaCompile) { task ->
 
 dependencies {
     api "org.hibernate.orm:hibernate-core:7.1.36.Final"
+    // hibernate-core exposes jboss-logging only at runtime; javadoc needs it to resolve annotation constants
+    compileOnly "org.jboss.logging:jboss-logging:3.6.1.Final"
 
     testImplementation "ch.qos.logback:logback-classic:1.5.38"
 }
