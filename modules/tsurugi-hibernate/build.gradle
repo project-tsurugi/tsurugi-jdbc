@@ -18,6 +18,6 @@ dependencies {
 }
 
 javadoc {
-    title "Tsurugi Hibernate ${project.version}"
+    title = "Tsurugi Hibernate ${project.version}"
     options.overview = 'src/main/javadoc/overview.html'
 }

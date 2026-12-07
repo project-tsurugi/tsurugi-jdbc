@@ -19,7 +19,7 @@ spotbugs {
 }
 
 javadoc {
-    title "Tsurugi JDBC ${project.version}"
+    title = "Tsurugi JDBC ${project.version}"
     options.overview = 'src/main/javadoc/overview.html'
 }
 
