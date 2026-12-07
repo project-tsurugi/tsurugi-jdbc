@@ -2,10 +2,8 @@ plugins {
     id 'tsurugi-jdbc.java-conventions'
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
+tasks.withType(JavaCompile) { task ->
+    task.options.release = 17
 }
 
 dependencies {
