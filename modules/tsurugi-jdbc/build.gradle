@@ -38,7 +38,13 @@ tasks.named('distTar') {
 shadowJar {
     addMultiReleaseAttribute = false
     mergeServiceFiles()
-    filesMatching('META-INF/services/**') {
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.AppendingTransformer) {
+        resource = 'META-INF/tsurugidb/clients'
+    }
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.AppendingTransformer) {
+        resource = 'META-INF/tsurugidb/diagnostic-code'
+    }
+    filesMatching(['META-INF/services/**', 'META-INF/tsurugidb/clients', 'META-INF/tsurugidb/diagnostic-code']) {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 }
