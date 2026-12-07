@@ -1,7 +1,7 @@
 plugins {
     id 'tsurugi-jdbc.libs-conventions'
     id 'distribution'
-    id 'com.gradleup.shadow' version '8.3.9'
+    id 'com.gradleup.shadow' version '9.6.1'
 }
 
 dependencies {
@@ -36,7 +36,17 @@ tasks.named('distTar') {
 }
 
 shadowJar {
+    addMultiReleaseAttribute = false
     mergeServiceFiles()
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.AppendingTransformer) {
+        resource = 'META-INF/tsurugidb/clients'
+    }
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.AppendingTransformer) {
+        resource = 'META-INF/tsurugidb/diagnostic-code'
+    }
+    filesMatching(['META-INF/services/**', 'META-INF/tsurugidb/clients', 'META-INF/tsurugidb/diagnostic-code']) {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
 }
 
 components.java.withVariantsFromConfiguration(configurations.shadowRuntimeElements) {
