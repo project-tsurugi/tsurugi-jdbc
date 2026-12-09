@@ -38,9 +38,9 @@ public class TsurugiJdbcClobReference implements Clob {
 
     private final TsurugiJdbcResultSet ownerResultSet;
     private final ClobReference lowClob;
-    private int timeout;
+    private volatile int timeout;
     private TsurugiJdbcClob cachedClob = null;
-    private boolean freed = false;
+    private volatile boolean freed = false;
 
     /**
      * Creates a new instance.

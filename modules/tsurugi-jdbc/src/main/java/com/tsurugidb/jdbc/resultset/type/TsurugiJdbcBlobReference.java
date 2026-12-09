@@ -35,9 +35,9 @@ public class TsurugiJdbcBlobReference implements Blob {
 
     private final TsurugiJdbcResultSet ownerResultSet;
     private final BlobReference lowBlob;
-    private int timeout;
+    private volatile int timeout;
     private TsurugiJdbcBlob cachedBlob = null;
-    private boolean freed = false;
+    private volatile boolean freed = false;
 
     /**
      * Creates a new instance.
