@@ -42,7 +42,7 @@ public class TsurugiJdbcTransaction implements AutoCloseable {
 
     private final AtomicBoolean executed = new AtomicBoolean(false);
     private volatile boolean executeException = false;
-    private boolean closed = false;
+    private volatile boolean closed = false;
 
     /**
      * Creates a new instance.
